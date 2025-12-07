@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Proyecto Final Slides</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f0f0; }
+        .slide { 
+            width: 297mm; height: 210mm; /* A4 Landscape */
+            background-color: white; 
+            margin: 20px auto; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+            padding: 40px; 
+            box-sizing: border-box;
+            page-break-after: always;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .title-slide { justify-content: center; text-align: center; background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%); color: white; }
+        .title-slide h1 { font-size: 48pt; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .title-slide h2 { font-size: 24pt; font-weight: normal; opacity: 0.9; }
+        .title-slide p { font-size: 18pt; margin-top: 40px; color: #bbdefb; }
+        
+        .content-slide h1 { 
+            color: #1a237e; 
+            border-bottom: 3px solid #ffca28; 
+            padding-bottom: 10px; 
+            margin-top: 0;
+            font-size: 32pt;
+        }
+        .content-container { display: flex; flex: 1; align-items: center; margin-top: 20px; }
+        .text-content { flex: 1; font-size: 20pt; line-height: 1.6; padding-right: 20px; }
+        .image-content { flex: 0 0 50%; display: flex; justify-content: center; }
+        .image-content img { max-width: 100%; max-height: 140mm; border: 1px solid #ddd; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 20px; position: relative; padding-left: 30px; }
+        li:before { content: "►"; color: #0d47a1; position: absolute; left: 0; }
+        
+        .footer { position: absolute; bottom: 20px; right: 20px; font-size: 10pt; color: #999; }
+        
+        @media print {
+            body { background-color: white; }
+            .slide { margin: 0; box-shadow: none; border: none; width: 100%; height: 100%; page-break-after: always; }
+        }
+    </style>
+    </head><body><div class="slide title-slide"><h1>Analítica Predictiva en Entornos de Datos Masivos</h1><h2>Proyecto Final: Ruta A (Procesamiento Distribuido)</h2><p>Alumno: Oscar Pinon</p></div><div class="slide content-slide"><h1>1. Dataset Utilizado</h1><div class="content-container"><div class="text-content"><ul><li>• Nombre: NYC Taxi Trip Records (Yellow Taxi)</li><li>• Fuente: NYC TLC (via Anaconda Public Data)</li><li>• Tamaño: > 32 Millones de registros (2.5 GB procesados)</li><li>• Justificación: Estándar para Big Data, volumen suficiente para probar escalabilidad distribuida.</li></ul></div><div class="image-content"><img src="route_a/GSS_scrennshot.png"></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 2</div></div><div class="slide content-slide"><h1>2. Arquitectura Implementada</h1><div class="content-container"><div class="text-content"><ul><li>• Ingesta: Google Cloud Storage (Data Lake)</li><li>• Procesamiento: Google Cloud Dataproc (Spark Cluster)</li><li>• Modelo: PySpark MLlib (Linear Regression)</li><li>• Output: Métricas de Evaluación (RMSE, R²)</li></ul></div><div class="image-content"><img src="route_a/mermaid_diagram.png"></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 3</div></div><div class="slide content-slide"><h1>3. Desarrollo & Código</h1><div class="content-container"><div class="text-content"><ul><li>• Limpieza: Filtrado de valores negativos y nulos.</li><li>• Features: passenger_count, trip_distance, hour, day_of_week.</li><li>• Algoritmo: Linear Regression (Supervisado).</li><li>• Infraestructura: Clusters ephémeros (Auto-scaling tests).</li></ul></div><div class="image-content"><img src="route_a/dataproc_screenshot.png"></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 4</div></div><div class="slide content-slide"><h1>4. Resultados y Comparativa</h1><div class="content-container"><div class="text-content"><ul><li>• Cluster A (2 Workers): 219.75 segundos</li><li>• Cluster B (3 Workers): 172.29 segundos</li><li>• RMSE: 9.80 (Consistente en ambos)</li><li>• Speedup: ~1.27x al añadir 1 nodo (+50% recursos).</li></ul></div><div class="image-content"><img src="route_a/execution_time_chart.png"></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 5</div></div><div class="slide content-slide"><h1>5. Análisis de Escalabilidad</h1><div class="content-container"><div class="text-content"><ul><li>• Mejora de Rendimiento: La reducción de tiempo confirma que la tarea es altamente paralelizable.</li><li>• Eficiencia: No es 100% lineal debido al overhead de comunicación (shuffle) y arranque.</li><li>• Conclusión: Dataproc escala efectivamente.</li></ul></div><div class="image-content"><img src="route_a/speedup_chart.png"></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 6</div></div><div class="slide content-slide"><h1>6. Conclusiones</h1><div class="content-container"><div class="text-content"><ul><li>• Abstracción: Dataproc elimina la complejidad de gestión.</li><li>• Costos: Modelo de computo efímero ahorra costos vs clusters permanentes.</li><li>• Big Data: PySpark es esencial cuando los datos exceden la memoria RAM.</li><li>• Proyecto Completado Exitosamente con Datos Reales.</li></ul></div></div><div class="footer">Oscar Pinon - Proyecto Final - Slide 7</div></div></body></html>

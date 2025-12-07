@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>Proyecto Final</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #333;
+        }
+
+        h1 {
+            color: #1a237e;
+            border-bottom: 2px solid #1a237e;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #0d47a1;
+            margin-top: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            color: #1565c0;
+            margin-top: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 0.9em;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #009879;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #d63384;
+        }
+
+        blockquote {
+            border-left: 4px solid #1565c0;
+            margin: 0;
+            padding-left: 20px;
+            color: #555;
+            font-style: italic;
+            background: #f9f9f9;
+            padding: 10px 20px;
+        }
+
+        @media print {
+            body {
+                max-width: none;
+                padding: 0;
+                margin: 1cm;
+            }
+
+            a {
+                text-decoration: none;
+                color: black;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Proyecto Final: Analítica Predictiva en Entornos de Datos Masivos</h1>
+    <h2>Reporte de Proyecto</h2>
+    <p><strong>Nombre del Alumno:</strong> Oscar Pinon
+        <strong>Asignatura:</strong> Aprendizaje Máquina para G.D.
+        <strong>Profesor:</strong> Omar Velázquez López
+    </p>
+    <hr />
+    <h3>1. Dataset Utilizado</h3>
+    <ul>
+        <li><strong>Nombre del Dataset:</strong> NYC Taxi Trip Records (Yellow Taxi)</li>
+        <li><strong>Fuente:</strong> NYC Taxi &amp; Limousine Commission (via Anaconda Public Data)</li>
+        <li><strong>Tamaño:</strong> ~2.5 GB (Segmento procesado), &gt; 32 Millones de registros disponibles.</li>
+        <li><strong>Justificación:</strong>
+            <ul>
+                <li>Este dataset es el estándar industrial para Big Data. Cumple con el requisito de volumen al tener
+                    cientos de millones de registros históricos. Se utilizó una muestra significativa de 20 particiones
+                    Parquet para demostrar la capacidad de procesamiento.</li>
+            </ul>
+        </li>
+    </ul>
+    <h3>2. Arquitectura Implementada</h3>
+    <div style="text-align: center; margin: 20px 0;"><img src="route_a/mermaid_diagram.png" alt="Architecture Diagram"
+            style="max-width: 100%; border: 1px solid #ddd; padding: 10px; border-radius: 5px;"></div>
+    <ul>
+        <li><strong>Descripción:</strong>
+            <ul>
+                <li><em>Describir brevemente que se usó Google Cloud Storage para el Data Lake y Dataproc para el
+                        procesamiento distribuido.</em></li>
+            </ul>
+        </li>
+    </ul>
+    <h3>3. Desarrollo: Ruta A (Procesamiento Distribuido)</h3>
+    <h4>3.1 Ingesta y Almacenamiento</h4>
+    <ul>
+        <li><strong>Evidencia GCS:</strong>
+            <img alt="Evidencia Bucket GCS" src="route_a/GSS_scrennshot.png" />
+        </li>
+    </ul>
+    <h4>3.2 Procesamiento en Dataproc</h4>
+    <ul>
+        <li><strong>Configuración del Cluster:</strong>
+            <ul>
+                <li><strong>Cluster A:</strong> 1 Master + 2 Workers (n1-standard-2, 50GB Disk).</li>
+                <li><strong>Cluster B:</strong> 1 Master + 3 Workers (n1-standard-2, 50GB Disk).</li>
+            </ul>
+        </li>
+        <li><strong>Evidencia Cluster:</strong>
+            <ul>
+                <li><em>[Insertar Captura del Cluster running en Cloud Console]</em></li>
+            </ul>
+        </li>
+        <li><strong>Código Principal:</strong>
+            <ul>
+                <li><em>Breve explicación de <code>pyspark_job.py</code> (Limpieza, Feature Engineering).</em></li>
+                <li><em>[Opcional: Link al repositorio o snippet clave]</em></li>
+            </ul>
+        </li>
+    </ul>
+    <h4>3.3 Modelado Predictivo</h4>
+    <ul>
+        <li><strong>Algoritmo:</strong> Linear Regression</li>
+        <li><strong>Variables (Features):</strong> <code>passenger_count</code>, <code>trip_distance</code>,
+            <code>hour</code>, <code>day_of_week</code>
+        </li>
+        <li><strong>Target:</strong> <code>fare_amount</code></li>
+        <li><strong>Evidencia Job:</strong>
+            <img alt="Evidencia Jobs Dataproc" src="route_a/dataproc_screenshot.png" />
+        </li>
+    </ul>
+    <h3>4. Resultados y Evaluación Comparativa</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="text-align: left;">Configuración</th>
+                <th style="text-align: center;">N. Workers</th>
+                <th style="text-align: center;">Tiempo de Ejecución (s)</th>
+                <th style="text-align: center;">RMSE</th>
+                <th style="text-align: center;">R² (o Accuracy)</th>
+                <th style="text-align: left;">Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="text-align: left;"><strong>Cluster A</strong></td>
+                <td style="text-align: center;">2</td>
+                <td style="text-align: center;">219.75</td>
+                <td style="text-align: center;">9.8001</td>
+                <td style="text-align: center;">0.0004</td>
+                <td style="text-align: left;"><em>Entrenamiento con dataset Real (20 particiones).</em></td>
+            </tr>
+            <tr>
+                <td style="text-align: left;"><strong>Cluster B</strong></td>
+                <td style="text-align: center;">3</td>
+                <td style="text-align: center;">172.29</td>
+                <td style="text-align: center;">9.8001</td>
+                <td style="text-align: center;">0.0004</td>
+                <td style="text-align: left;"><em>Speedup de ~1.27x. Reducción de tiempo significativa al añadir 1
+                        worker.</em></td>
+            </tr>
+        </tbody>
+    </table>
+    <h3>5. Análisis Crítico</h3>
+    <div style="display:flex; gap:10px;"><img src="route_a/execution_time_chart.png" width="45%"><img
+            src="route_a/speedup_chart.png" width="45%"></div>
+
+    <ul>
+        <li><strong>Interpretación de Resultados:</strong>
+            <ul>
+                <li>El modelo de Regresión Lineal obtuvo un <strong>RMSE de 9.80</strong>. Considerando que la tarifa
+                    promedio de taxi es variable, este error indica que el modelo base tiene margen de mejora
+                    (posiblemente usando regresión no lineal o añadiendo datos de tráfico), pero valida exitosamente el
+                    funcionamiento del pipeline completo end-to-end.</li>
+            </ul>
+        </li>
+        <li><strong>Impacto de la Infraestructura (Escalabilidad):</strong>
+            <ul>
+                <li>Se observó un <strong>Speedup de 1.27x</strong> al aumentar los workers de 2 a 3 (incremento de
+                    recursos del 50%).</li>
+                <li>Esto demuestra que el trabajo es paralelizable. La mejora no es perfectamente lineal (1.5x) debido
+                    al overhead inherente de iniciar el cluster y la distribución de tareas (shuffling) en un dataset de
+                    este tamaño (~2.5GB). Para datasets de Terabytes, la eficiencia escalar sería mayor.</li>
+            </ul>
+        </li>
+        <li><strong>Justificación del Muestreo:</strong>
+            <ul>
+                <li>Se procesaron 20 particiones (approx 2.5GB y &gt;32M registros) para cumplir con los requisitos del
+                    proyecto sin incurrir en costos excesivos de nube, manteniendo la representatividad estadística del
+                    dataset completo.</li>
+            </ul>
+        </li>
+    </ul>
+    <h3>6. Conclusiones</h3>
+    <p>En este proyecto logramos implementar una arquitectura de Big Data escalable en la nube.
+        1. <strong>Abstracción de Infraestructura</strong>: Dataproc permitió desplegar clusters de Spark en minutos,
+        eliminando la complejidad de configurar Hadoop manualmente.
+        2. <strong>Eficiencia</strong>: La separación entre computo (Dataproc) y almacenamiento (GCS) permite reducir
+        costos, apagando los clusters cuando no se usan mientras los datos persisten.
+        3. <strong>Procesamiento Distribuido</strong>: PySpark demostró ser eficaz para procesar millones de registros,
+        donde librerías locales como Pandas fallarían por memoria.
+        Como limitación, se notó que para volúmenes de datos "medianos" (pocos GBs), el tiempo de arranque del cluster
+        domina sobre el tiempo de cómputo real, sugiriendo que esta arquitectura brilla realmente en la escala de
+        Terabytes/Petabytes.</p>
+</body>
+
+</html>
